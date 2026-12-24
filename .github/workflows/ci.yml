@@ -86,7 +86,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Plan and apply the example stacks
-        uses: libre-devops/terraform-azure@v1
+        uses: libre-devops/terraform-azure@ff5486222197655c028c9398ac763d4ae592d8ca # v1.1.0
         with:
           terraform-code-location: examples
           terraform-stack-to-run-json: '["minimal","complete"]'
@@ -104,7 +104,7 @@ jobs:
       # group out-of-band leaves onboarding residue that poisons the next same-name workspace).
       - name: Plan-destroy and destroy the example stacks
         if: ${{ always() }}
-        uses: libre-devops/terraform-azure@v1
+        uses: libre-devops/terraform-azure@ff5486222197655c028c9398ac763d4ae592d8ca # v1.1.0
         with:
           terraform-code-location: examples
           terraform-stack-to-run-json: '["minimal","complete"]'
